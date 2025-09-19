@@ -1,12 +1,12 @@
 import 'package:flame/sprite.dart';
 import 'package:flame/flame.dart';
 import 'package:flame/components.dart';
-import '../utils/create_animation_by_limit.dart';
+import 'package:sprite_07/utils/create_animation_by_limit.dart';
 
-class PlayerSpriteSheetComponentAnimation extends SpriteAnimationComponent with HasGameReference{
+class PlayerSpriteSheetComponentAnimation extends SpriteAnimationComponent with HasGameReference {
   late double screenWidth;
   late double screenHeight;
-  
+
   late double centerX;
   late double centerY;
 
@@ -22,19 +22,26 @@ class PlayerSpriteSheetComponentAnimation extends SpriteAnimationComponent with 
     screenWidth = game.size.x;
     screenHeight = game.size.y;
 
-    centerX = (screenWidth/2)-(spriteSheetWidth/2);
-    centerY = (screenHeight/2)-(spriteSheetHeight/2);
+    centerX = (screenWidth / 2) - (spriteSheetWidth / 2);
+    centerY = (screenHeight / 2) - (spriteSheetHeight / 2);
 
-    var spriteImage = await Flame.images.load('dino.png');
+    var spriteImages = await Flame.images.load('dino.png');
 
     final spriteSheet = SpriteSheet(
-      image: spriteImage,
-      srcSize: Vector2(spriteSheetWidth, spriteSheetHeight));
+      image: spriteImages,
+      srcSize: Vector2(spriteSheetWidth, spriteSheetHeight),
+    );
 
     position = Vector2(centerX, centerY);
     size = Vector2(spriteSheetWidth, spriteSheetHeight);
 
-    dinoAnimation = spriteSheet.createAnimationByLimit(xInit: 0, yInit: 0, step: 10, sizeX: 2, stepTime: 0.8,);
+    dinoAnimation = spriteSheet.createAnimationByLimit(
+      xInit: 0,
+      yInit: 0,
+      step: 10,
+      sizeX: 2,
+      stepTime: .08,
+    );
 
     animation = dinoAnimation;
   }
